@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WearONE website</title>
+<meta name="claude:search" content="Landing page for WearONE, a health hub that brings wearable, health and nutrition data into one place for your own AI to read. Minimal white layout with a hairline-framed column, a faint orange gradient diagram band, an accordion feature list, a roadmap, a comparison with Every Band, FAQ and waitlist. Startup product site.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22100%22%20height%3D%22100%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2248%22%20fill%3D%22%23E8743B%22/%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2224.5%22%20r%3D%229.5%22%20fill%3D%22%23FFFFFF%22/%3E%3Cpath%20d%3D%22M18%2C35%20Q50%2C60%2082%2C35%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%229%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22/%3E%3Cpath%20d%3D%22M40.5%2C47%20Q50%2C44%2059.5%2C47%20Q58.5%2C66%2054.5%2C82%20Q50%2C89%2045.5%2C82%20Q41.5%2C66%2040.5%2C47%20Z%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Fragment+Mono&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0f0f10);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#5f6168,#a2a4ab);
+--line:light-dark(#e7e7e9,#26262a);--tile:light-dark(#f1f1f3,#1c1c1f);
+--acc:light-dark(#e8743b,#ff9a63);
+--g1:light-dark(#f7ac84,#5a2a16);--g2:light-dark(#fde6d7,#2a1710);
+--sans:"Geist",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"Fragment Mono",ui-monospace,Menlo,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-weight:500;margin:0;letter-spacing:-.025em}
+h1{font-size:clamp(36px,5vw,52px);line-height:1.06}
+h2{font-size:clamp(30px,3.8vw,44px);line-height:1.08}
+h3{font-size:19px;line-height:1.3;letter-spacing:-.01em}
+p{margin:0}
+.frame{max-width:1180px;margin:0 auto;border-inline:1px solid var(--line)}
+.pad{padding:clamp(48px,7vw,96px) clamp(20px,4vw,40px)}
+.rule{border-top:1px solid var(--line)}
+.label{font:12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin-bottom:20px}
+.lede{color:var(--mute);font-size:16px;max-width:54ch;margin-top:20px}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:0 6px 0 16px;font:13px var(--mono);text-transform:uppercase;letter-spacing:.06em;border-radius:2px;cursor:pointer;border:0;background:var(--ink);color:var(--bg)}
+.btn span{display:grid;place-items:center;width:30px;height:30px;background:color-mix(in srgb,var(--bg) 14%,var(--ink))}
+.btn.ghost{background:var(--tile);color:var(--ink)}
+.btn.ghost span{background:color-mix(in srgb,var(--ink) 8%,var(--tile))}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.mark{position:relative}
+.mark::before,.mark::after{content:"";position:absolute;top:-1px;width:24px;height:16px;border-top:1px solid var(--acc)}
+.mark::before{left:-1px;border-left:1px solid var(--acc)}.mark::after{right:-1px;border-right:1px solid var(--acc)}
+
+header{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:28px;padding:10px clamp(20px,4vw,40px)}
+.logo{display:flex;align-items:center;gap:9px;font-size:18px;letter-spacing:-.02em}
+.logo b{font-weight:500}
+.wm{height:30px;width:auto;display:block;color:var(--ink)}
+.links{display:flex;gap:26px;margin-inline:auto;font-size:14px;color:var(--mute)}
+.links a:hover{color:var(--ink)}
+@media(max-width:820px){.links{display:none}nav .btn{margin-left:auto}}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:end}
+.hero .ctas{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.hero .ctas{justify-content:flex-start}}
+.meta{display:flex;flex-wrap:wrap;gap:10px 32px;padding:16px clamp(20px,4vw,40px);font:12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.meta span{display:inline-flex;align-items:center;gap:10px}
+.meta svg{width:16px;height:16px}
+
+.band{position:relative;background:linear-gradient(140deg,var(--g1),var(--g2));padding:clamp(32px,6vw,72px) clamp(20px,4vw,40px);overflow:hidden}
+.flow{position:relative;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) minmax(0,.7fr);gap:clamp(24px,6vw,88px);align-items:center}
+#wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#wires path{fill:none;stroke:rgba(255,255,255,.85);stroke-width:1}
+#wires path.d{stroke-dasharray:3 4}
+.col{display:grid;gap:12px;position:relative}
+.cap{font:12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:light-dark(#6b3519,#f4c9b0)}
+.chip{display:flex;align-items:center;gap:10px;width:max-content;max-width:100%;padding:5px 12px 5px 5px;border-radius:3px;background:rgba(255,255,255,.5);color:light-dark(#3a1d10,#fbe3d5);font-size:14px}
+.chip i{width:24px;height:24px;border-radius:2px;background:#fff;display:grid;place-items:center;font:500 11px var(--sans);font-style:normal;color:#3a1d10}
+.chip.later{background:rgba(255,255,255,.22)}
+.card{position:relative;background:var(--bg);border-radius:6px;box-shadow:0 0 0 6px rgba(255,255,255,.45);overflow:hidden}
+.card .hd{padding:14px 18px;border-bottom:1px solid var(--line);font:12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mute);display:flex;justify-content:space-between}
+.card .hd b{font-weight:400;color:var(--ink)}
+.rows{padding:6px 18px 10px}
+.r{display:flex;justify-content:space-between;gap:12px;padding:9px 0;font-size:14px;border-bottom:1px solid var(--line)}
+.r:last-child{border:0}
+.r span:first-child{color:var(--mute)}
+.r b{font-weight:500;font-variant-numeric:tabular-nums}
+.note{position:relative;margin-top:22px;font:12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:light-dark(#6b3519,#f4c9b0)}
+@media(max-width:820px){.flow{grid-template-columns:minmax(0,1fr)}#wires{display:none}.col{display:flex;flex-wrap:wrap}.col .cap{width:100%}}
+
+.head2{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:end}
+@media(max-width:820px){.head2{grid-template-columns:minmax(0,1fr)}}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.feat .vis{background:linear-gradient(160deg,var(--g1),var(--g2));padding:clamp(28px,5vw,56px);display:grid;align-content:center}
+@media(max-width:820px){.feat{grid-template-columns:minmax(0,1fr)}.feat .vis{order:2}}
+.acc details{border-bottom:1px solid var(--line);position:relative}
+.acc details:last-child{border-bottom:0}
+.acc summary{list-style:none;display:flex;align-items:center;gap:18px;padding:22px clamp(20px,3vw,32px);cursor:pointer;font-size:19px;letter-spacing:-.01em;font-weight:500}
+.acc summary::-webkit-details-marker{display:none}
+.ico{width:44px;height:44px;flex:none;display:grid;place-items:center;background:var(--tile);border-radius:2px}
+.ico svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.acc .body{padding:0 clamp(20px,3vw,32px) 28px calc(clamp(20px,3vw,32px) + 62px);color:var(--mute)}
+.acc details[open]::after{content:"";position:absolute;left:0;bottom:-1px;width:40%;height:2px;background:var(--acc)}
+@media(max-width:560px){.acc .body{padding-left:clamp(20px,3vw,32px)}}
+.week{background:var(--bg);border-radius:6px;box-shadow:0 0 0 6px rgba(255,255,255,.45);padding:18px}
+.week .hd{display:flex;justify-content:space-between;font:12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin-bottom:18px}
+.bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;align-items:end}
+.bars div{display:grid;gap:8px;justify-items:center;align-content:end;height:100%}
+.bars span{width:100%;max-width:26px;border-radius:2px;background:color-mix(in srgb,var(--acc) 30%,var(--tile))}
+.bars .hi span{background:var(--acc)}
+.bars small{font:11px var(--mono);color:var(--mute)}
+.week p{font-size:14px;color:var(--mute);margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.hatch{height:48px;background:repeating-linear-gradient(135deg,transparent 0 8px,var(--line) 8px 9px)}
+
+.road{margin-top:48px;border-top:1px solid var(--line)}
+.road div{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr) minmax(0,1.2fr);gap:12px 32px;padding:22px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.road .w{font:12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.road .now .w{color:var(--acc)}
+.road p{color:var(--mute)}
+@media(max-width:720px){.road div{grid-template-columns:minmax(0,1fr);gap:4px}}
+
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:48px}
+th,td{text-align:left;padding:16px 16px 16px 0;border-top:1px solid var(--line);vertical-align:top}
+thead th{font:12px var(--mono);font-weight:400;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);border-top:0;padding-bottom:12px}
+td:first-child{width:24%}
+td:nth-child(2){width:38%}
+td:nth-child(3){color:var(--mute)}
+.fine{font-size:13px;color:var(--mute);margin-top:24px;max-width:80ch}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding:12px 0;border-top:1px solid var(--line)}.stack td{border:0;padding:3px 0 3px 7.5em;width:auto!important}.stack td:first-child{padding-left:0;font-weight:500}.stack td::before{content:attr(data-l);float:left;width:7em;margin-left:-7.5em;font:12px var(--mono);text-transform:uppercase;color:var(--mute);padding-top:2px}.stack td:first-child::before{display:none}}
+
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(32px,6vw,80px)}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:20px 0;font-weight:500}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:16px var(--mono);color:var(--mute)}
+.faq details[open] summary::after{content:"−"}
+.faq p{color:var(--mute);padding-bottom:20px;font-size:15px}
+
+form{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;max-width:520px}
+input{flex:1 1 240px;font:16px var(--sans);min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink)}
+#msg{width:100%;font-size:14px;color:var(--mute);min-height:22px}
+.preview{background:linear-gradient(160deg,var(--g1),var(--g2));padding:clamp(40px,6vw,80px) clamp(20px,4vw,40px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,5vw,64px);align-items:center}
+.preview h2{color:light-dark(#2a1309,#fff)}
+.preview .lede{color:light-dark(#6b3519,#f4c9b0)}
+.phones{display:flex;gap:clamp(12px,2.5vw,28px);justify-content:center}
+.phone{width:min(240px,44vw);aspect-ratio:9/19;background:#111;border-radius:34px;padding:8px;box-shadow:0 24px 50px rgba(60,25,8,.25)}
+.phone:nth-child(2){margin-top:48px}
+.scr{height:100%;background:var(--bg);border-radius:27px;padding:30px 14px 14px;display:flex;flex-direction:column;gap:10px;overflow:hidden;font-size:12px}
+.scr .t{font-size:17px;font-weight:500;letter-spacing:-.02em}
+.scr .s{font:10px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.rings{display:flex;justify-content:space-between;gap:6px}
+.ring{display:grid;justify-items:center;gap:4px;font-size:10px;color:var(--mute)}
+.ring svg{width:54px;height:54px}
+.ring b{font:500 12px var(--sans);color:var(--ink)}
+.tl{border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;justify-content:space-between;gap:8px}
+.tl span{color:var(--mute)}
+.msg{border-radius:12px;padding:8px 10px;line-height:1.4}
+.msg.q{background:var(--ink);color:var(--bg);align-self:flex-end;max-width:85%}
+.msg.a{background:var(--tile);max-width:92%}
+.cap2{font:12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:light-dark(#6b3519,#f4c9b0);margin-top:20px}
+@media(max-width:820px){.preview{grid-template-columns:minmax(0,1fr)}}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:48px;border-top:1px solid var(--line)}
+.facts div{padding:22px 20px 22px 0;border-bottom:1px solid var(--line)}
+.facts dt{font:12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mute);margin-bottom:6px}
+.facts dd{margin:0;font-size:17px;letter-spacing:-.01em}
+@media(max-width:820px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ais{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.ais span{display:inline-flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border:1px solid var(--line);border-radius:2px;font-size:15px}
+.ais i{width:26px;height:26px;display:grid;place-items:center;background:var(--tile);font:500 12px var(--sans);font-style:normal;border-radius:2px}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:48px;border:1px solid var(--line)}
+.plans>div{padding:clamp(24px,3vw,36px)}
+.plans>div+div{border-left:1px solid var(--line)}
+.plans .pr{font-size:clamp(30px,3.6vw,40px);letter-spacing:-.03em;margin:10px 0 4px}
+.plans ul{margin:20px 0 0;padding:0;list-style:none;color:var(--mute);font-size:15px}
+.plans li{padding:8px 0;border-top:1px solid var(--line)}
+.plans .hl{position:relative}
+.plans .hl::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:2px;background:var(--acc)}
+@media(max-width:720px){.plans{grid-template-columns:minmax(0,1fr)}.plans>div+div{border-left:0;border-top:1px solid var(--line)}}
+.upd{margin-top:40px;border-top:1px solid var(--line)}
+.upd div{display:grid;grid-template-columns:minmax(0,140px) minmax(0,1fr);gap:8px 32px;padding:16px 0;border-bottom:1px solid var(--line)}
+.upd span{font:12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mute);padding-top:3px}
+.upd p{color:var(--mute)}
+.upd b{font-weight:500;color:var(--ink)}
+@media(max-width:600px){.upd div{grid-template-columns:minmax(0,1fr)}}
+.fcols{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(4,minmax(0,1fr));gap:32px;padding:48px clamp(20px,4vw,40px) 32px;font-size:14px}
+.fcols h4{font:12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mute);font-weight:400;margin:0 0 14px}
+.fcols a{display:block;padding:4px 0;color:var(--mute)}
+.fcols a:hover{color:var(--ink)}
+.fcols p{color:var(--mute);margin-top:12px;max-width:34ch}
+@media(max-width:720px){.fcols{grid-template-columns:repeat(2,minmax(0,1fr))}.fcols>div:first-child{grid-column:1/-1}}
+#pg{min-height:60vh}
+#pg .back{display:inline-flex;margin-top:32px}
+.soon{display:inline-flex;align-items:center;gap:10px;margin-top:28px;padding:8px 12px;border:1px solid var(--line);font:12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.soon i{width:7px;height:7px;border-radius:50%;background:var(--acc)}
+footer{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;padding:28px clamp(20px,4vw,40px);font-size:13px;color:var(--mute)}
+footer .logo{color:var(--ink);font-size:16px}
+footer .end{margin-left:auto}
+footer .soc{font:12px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--ink)}
+footer .soc:hover{color:var(--acc)}
+@media(max-width:720px){footer .end{margin-left:0}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wm" viewBox="18 24 310 62"><g transform="translate(24,77.0)"><path fill="currentColor" d="M14.4 0.0 2.432 -45.44H8.448L17.792 -7.5520000000000005L27.072 -45.44H33.344L42.688 -7.5520000000000005L51.968 -45.44H58.048L46.08 0.0H39.168L30.208000000000002 -35.2L21.248 0.0Z M77.56800000000001 0.768Q72.768 0.768 69.28 -1.408Q65.792 -3.584 63.904 -7.584Q62.016000000000005 -11.584 62.016000000000005 -16.96Q62.016000000000005 -22.336000000000002 63.904 -26.304000000000002Q65.792 -30.272000000000002 69.21600000000001 -32.480000000000004Q72.64 -34.688 77.31200000000001 -34.688Q81.72800000000001 -34.688 85.12 -32.608000000000004Q88.512 -30.528000000000002 90.4 -26.560000000000002Q92.28800000000001 -22.592 92.28800000000001 -16.896V-15.296000000000001H67.648Q67.968 -9.856 70.56 -7.104Q73.152 -4.352 77.56800000000001 -4.352Q80.896 -4.352 83.03999999999999 -5.92Q85.184 -7.488 86.016 -10.048L91.77600000000001 -9.6Q90.432 -5.056 86.688 -2.144Q82.944 0.768 77.56800000000001 0.768ZM67.648 -20.032H86.4Q86.016 -24.96 83.552 -27.264000000000003Q81.08800000000001 -29.568 77.31200000000001 -29.568Q73.408 -29.568 70.88 -27.168Q68.352 -24.768 67.648 -20.032Z M108.09600000000002 0.768Q102.84800000000001 0.768 99.74400000000001 -1.6640000000000001Q96.64000000000001 -4.096 96.64000000000001 -8.448Q96.64000000000001 -12.8 99.20000000000002 -15.296000000000001Q101.76000000000002 -17.792 107.32800000000002 -18.816L119.36000000000001 -21.056Q119.36000000000001 -25.344 117.34400000000002 -27.456000000000003Q115.32800000000002 -29.568 111.29600000000002 -29.568Q107.77600000000001 -29.568 105.72800000000001 -28.0Q103.68 -26.432000000000002 102.912 -23.488L97.21600000000001 -23.936Q98.17600000000002 -28.736 101.85600000000002 -31.712000000000003Q105.53600000000002 -34.688 111.29600000000002 -34.688Q117.82400000000001 -34.688 121.28000000000002 -31.008000000000003Q124.73600000000002 -27.328 124.73600000000002 -20.864V-6.848Q124.73600000000002 -5.696 125.15200000000002 -5.215999999999999Q125.56800000000001 -4.736 126.52800000000002 -4.736H127.87200000000001V0.0Q127.61600000000001 0.064 127.04000000000002 0.096Q126.46400000000001 0.128 125.82400000000001 0.128Q123.52000000000001 0.128 122.08000000000001 -0.6080000000000001Q120.64000000000001 -1.344 120.00000000000001 -2.9120000000000004Q119.36000000000001 -4.48 119.36000000000001 -7.04L120.00000000000001 -6.912Q119.55200000000002 -4.736 117.82400000000001 -2.976Q116.09600000000002 -1.216 113.53600000000002 -0.22399999999999998Q110.97600000000001 0.768 108.09600000000002 0.768ZM108.60800000000002 -3.968Q112.00000000000001 -3.968 114.4 -5.28Q116.80000000000001 -6.5920000000000005 118.08000000000001 -8.864Q119.36000000000001 -11.136000000000001 119.36000000000001 -13.952V-16.384L108.35200000000002 -14.336Q104.89600000000002 -13.696 103.58400000000002 -12.384Q102.27200000000002 -11.072000000000001 102.27200000000002 -8.96Q102.27200000000002 -6.5920000000000005 103.96800000000002 -5.28Q105.66400000000002 -3.968 108.60800000000002 -3.968Z M132.92800000000003 0.0V-33.92H137.66400000000002L137.92000000000002 -25.344L137.40800000000002 -25.536Q138.04800000000003 -29.888 140.192 -31.904000000000003Q142.336 -33.92 145.92000000000002 -33.92H149.24800000000002V-28.8H145.98400000000004Q143.42400000000004 -28.8 141.728 -27.872Q140.032 -26.944 139.168 -25.119999999999997Q138.30400000000003 -23.296 138.30400000000003 -20.48V0.0Z"/><g transform="translate(155.264,-48.384) scale(0.5196799999999999)"><circle cx="50" cy="50" r="48" fill="#E8743B"/><circle cx="50" cy="24.5" r="9.5" fill="#FFFFFF"/><path d="M18,35 Q50,60 82,35" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M40.5,47 Q50,44 59.5,47 Q58.5,66 54.5,82 Q50,89 45.5,82 Q41.5,66 40.5,47 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/></g><path fill="currentColor" d="M214.912 0.0V-45.44H224.64000000000001L244.224 -11.264V-45.44H252.544V0.0H242.56L223.232 -33.216V0.0Z M262.784 0.0V-45.44H293.376V-38.208H271.104V-26.368000000000002H292.608V-19.2H271.104V-7.232H293.888V0.0Z"/></g></symbol></svg>
+<header>
+  <nav>
+    <a class="logo" href="#top" aria-label="WearONE home"><svg class="wm" viewBox="0 0 310 62" role="img" aria-label="WearONE"><use href="#wm"/></svg></a>
+    <div class="links"><a href="#product">Product</a><a href="#roadmap">Roadmap</a><a href="#app">App</a><a href="#pricing">Pricing</a><a href="#compare">Compare</a><a href="#faq">FAQ</a></div>
+    <a class="btn" href="#waitlist">Waitlist <span>→</span></a>
+  </nav>
+</header>
+
+<div class="frame" id="pg" hidden><section class="pad mark"><div class="label" id="pgl"></div><h1 id="pgt"></h1><p class="lede" id="pgd"></p><div class="soon"><i></i>Available at launch</div><br><a class="btn ghost back" href="#top">Back to home <span>←</span></a></section></div>
+<main id="top">
+<div class="frame">
+  <section class="pad mark">
+    <div class="hero">
+      <div>
+        <h1>All your health data,<br>in one place</h1>
+        <p class="lede">WearONE brings your wearable, health and nutrition data together, and lets the AI you already use make sense of it. Works with Claude, ChatGPT and Gemini.</p>
+      </div>
+      <div class="ctas">
+        <a class="btn" href="#waitlist">Join waitlist <span>→</span></a>
+        <a class="btn ghost" href="#roadmap">Roadmap <span>→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <div class="meta rule">
+    <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="7" width="10" height="7" rx="1"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2"/></svg>Private by design</span>
+    <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="m5.5 4.5-3.5 3.5 3.5 3.5M10.5 4.5 14 8l-3.5 3.5"/></svg>Open source</span>
+    <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg>No subscription</span>
+  </div>
+
+  <section class="band" aria-label="How WearONE works">
+    <svg id="wires" aria-hidden="true"></svg>
+    <div class="flow">
+      <div class="col" id="srcs">
+        <div class="cap">Your data</div>
+        <div class="chip" data-w><i>W</i>WHOOP</div>
+        <div class="chip" data-w><i>♥</i>Apple Health</div>
+        <div class="chip" data-w><i>N</i>Nutrition apps</div>
+        <div class="chip later" data-w data-d><i>+</i>More soon</div>
+      </div>
+      <div class="card" id="hub">
+        <div class="hd"><b>WearONE</b><span>Today</span></div>
+        <div class="rows">
+          <div class="r"><span>Recovery</span><b>68%</b></div>
+          <div class="r"><span>Sleep</span><b>7h 42m</b></div>
+          <div class="r"><span>Strain</span><b>12.4</b></div>
+          <div class="r"><span>Protein</span><b>162 g</b></div>
+        </div>
+      </div>
+      <div class="col" id="ais">
+        <div class="cap">Your AI</div>
+        <div class="chip" data-w><i>✳</i>Claude</div>
+        <div class="chip" data-w><i>◎</i>ChatGPT</div>
+        <div class="chip" data-w><i>✦</i>Gemini</div>
+      </div>
+    </div>
+    <p class="note">Sample data</p>
+  </section>
+
+  <section class="pad rule" id="product">
+    <div class="label">What you get</div>
+    <div class="head2">
+      <h2>One view of everything you track</h2>
+      <p class="lede" style="margin:0">Your wearable knows how you slept. Your food app knows what you ate. WearONE puts them side by side.</p>
+    </div>
+  </section>
+  <div class="feat rule">
+    <div class="vis">
+      <div class="week">
+        <div class="hd"><span>Recovery this week</span><span>Sample</span></div>
+        <div class="bars" id="bars"></div>
+        <p>Higher on the days after you hit your protein goal.</p>
+      </div>
+    </div>
+    <div class="acc" id="acc"></div>
+  </div>
+
+  <section class="preview rule" id="app" aria-label="App preview">
+    <div>
+      <div class="cap" style="margin-bottom:20px">iPhone app · Coming 2027</div>
+      <h2>Your whole day, at a glance</h2>
+      <p class="lede">Recovery, sleep, training and food on one screen. Ask a question and get an answer from your own history.</p>
+      <p class="cap2">Concept screens · Sample data</p>
+    </div>
+    <div class="phones">
+      <div class="phone"><div class="scr">
+        <span class="s">Tuesday</span><span class="t">Today</span>
+        <div class="rings" id="rings"></div>
+        <div class="tl"><span>Sleep</span><b>7h 42m</b></div>
+        <div class="tl"><span>Workout</span><b>Run · 42 min</b></div>
+        <div class="tl"><span>Protein</span><b>162 / 170 g</b></div>
+        <div class="tl"><span>Calories</span><b>2,480</b></div>
+      </div></div>
+      <div class="phone"><div class="scr">
+        <span class="s">Ask</span><span class="t">Your AI</span>
+        <div class="msg q">Why was my recovery lower this week?</div>
+        <div class="msg a">Two short nights and lower protein on Tuesday and Wednesday. Recovery bounced back after Friday's early night.</div>
+        <div class="msg q">What should I change?</div>
+        <div class="msg a">Aim for bed by 11 on training days and keep protein above 150 g.</div>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="pad rule" id="ai">
+    <div class="label">Your AI</div>
+    <div class="head2">
+      <h2>Works with the AI you already use</h2>
+      <p class="lede" style="margin:0">No new chatbot to learn and no extra subscription. Connect WearONE to your assistant and ask about your data in plain language.</p>
+    </div>
+    <div class="ais"><span><i>✳</i>Claude</span><span><i>◎</i>ChatGPT</span><span><i>✦</i>Gemini</span></div>
+  </section>
+
+  <section class="pad rule" id="facts">
+    <div class="label">Facts at a glance</div>
+    <h2>The short version</h2>
+    <dl class="facts" id="factsl"></dl>
+  </section>
+
+  <section class="pad rule" id="sources">
+    <div class="label">What it reads</div>
+    <div class="head2">
+      <h2>Your data, from every source</h2>
+      <p class="lede" style="margin:0">What WearONE brings in from each source, and what's still on the way.</p>
+    </div>
+    <table class="stack" id="srcT"><thead><tr><th>Source</th><th>What it brings</th><th>Status</th></tr></thead><tbody></tbody></table>
+  </section>
+
+  <div class="hatch rule"></div>
+
+  <section class="pad rule" id="roadmap">
+    <div class="label">Roadmap</div>
+    <div class="head2">
+      <h2>Where it's headed</h2>
+      <p class="lede" style="margin:0">Built for my own use first. Next, something anyone can use.</p>
+    </div>
+    <div class="road" id="road"></div>
+  </section>
+
+  <section class="pad rule" id="compare">
+    <div class="label">Compare</div>
+    <div class="head2">
+      <h2>WearONE and Every Band</h2>
+      <p class="lede" style="margin:0">Every Band focuses on your WHOOP strap. WearONE is built for the whole picture.</p>
+    </div>
+    <table class="stack">
+      <thead><tr><th></th><th>WearONE</th><th>Every Band</th></tr></thead>
+      <tbody id="cmp"></tbody>
+    </table>
+    <p class="fine">Every Band details from every.band, December 2026. WearONE is independent and not affiliated with WHOOP, Apple or Every Band.</p>
+  </section>
+
+  <section class="pad rule" id="pricing">
+    <div class="label">Pricing</div>
+    <div class="head2">
+      <h2>No subscription, ever</h2>
+      <p class="lede" style="margin:0">Your health data shouldn't come with a monthly bill.</p>
+    </div>
+    <div class="plans">
+      <div><div class="label" style="margin:0">Open source</div><div class="pr">Free</div><p class="lede" style="margin:0">For people who like to set things up themselves.</p><ul><li>All your sources in one place</li><li>Works with your own AI</li><li>Full access to the code</li></ul></div>
+      <div class="hl"><div class="label" style="margin:0">iPhone app</div><div class="pr">One-time</div><p class="lede" style="margin:0">For everyone else. Price to be announced.</p><ul><li>Everything in open source</li><li>No setup, no laptop</li><li>Daily view and insights on your phone</li></ul></div>
+    </div>
+  </section>
+
+  <section class="pad rule" id="privacy">
+    <div class="label">Privacy</div>
+    <div class="head2">
+      <h2>Your data stays yours</h2>
+      <div class="lede" style="margin:0"><p>No ads, no tracking and nothing sold. WearONE isn't built around collecting your health data, and you choose what your AI can see.</p><p style="margin-top:14px">WearONE is not a medical device. It is for general wellness and is not meant to diagnose or treat anything.</p></div>
+    </div>
+  </section>
+
+  <section class="pad rule" id="updates">
+    <div class="label">Updates</div>
+    <h2>Recent progress</h2>
+    <div class="upd" id="updl"></div>
+  </section>
+
+  <section class="pad rule" id="faq">
+    <div class="two">
+      <div>
+        <div class="label">FAQ</div>
+        <h2>Questions</h2>
+      </div>
+      <div class="faq" id="qa"></div>
+    </div>
+  </section>
+
+  <section class="pad rule mark" id="waitlist">
+    <div class="label">Waitlist</div>
+    <h2>Get early access</h2>
+    <p class="lede">Be among the first to try WearONE. Follow along at @getwearone.</p>
+    <form id="wl">
+      <input id="em" type="email" placeholder="Email address" aria-label="Email address" required>
+      <button class="btn" type="submit">Join <span>→</span></button>
+      <div id="msg" role="status"></div>
+    </form>
+  </section>
+</div>
+</main>
+
+<div class="rule">
+  <div class="frame">
+    <div class="fcols">
+      <div><a class="logo" href="#top" style="color:var(--ink)" aria-label="WearONE"><svg class="wm" viewBox="0 0 310 62" style="height:26px"><use href="#wm"/></svg></a><p>All your health data, in one place.</p></div>
+      <div><h4>Product</h4><a href="#product">Features</a><a href="#app">iPhone app</a><a href="#ai">AI</a><a href="#pricing">Pricing</a></div>
+      <div><h4>Learn</h4><a href="#sources">Sources</a><a href="#compare">Compare</a><a href="#roadmap">Roadmap</a><a href="#updates">Updates</a></div>
+      <div><h4>Resources</h4><a href="#methodology">Methodology</a><a href="#compatibility">Compatibility</a><a href="#guides">Guides</a><a href="#support">Support</a><a href="#changelog">Changelog</a></div>
+      <div><h4>About</h4><a href="#privacy">Privacy</a><a href="#faq">FAQ</a><a href="https://instagram.com/getwearone">Instagram</a><a href="https://x.com/getwearone">X</a></div>
+    </div>
+    <footer class="rule">
+      <span>© 2026 WearONE</span>
+            <span class="end">Not a medical device. Not affiliated with WHOOP, Apple or Every Band.</span>
+    </footer>
+  </div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const I={
+ line:'<path d="M3 17l5-6 4 3 5-8 4 4"/>',
+ link:'<path d="M9 15l6-6"/><path d="M11 6.5l1.5-1.5a4 4 0 015.6 5.6L16.5 12"/><path d="M13 17.5L11.5 19a4 4 0 01-5.6-5.6L7.5 12"/>',
+ pulse:'<path d="M3 12h4l2-5 4 10 2-5h6"/>',
+ spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><path d="M12 8l1.2 2.8L16 12l-2.8 1.2L12 16l-1.2-2.8L8 12l2.8-1.2z"/>',
+ lock:'<rect x="5" y="11" width="14" height="9" rx="1"/><path d="M8 11V8a4 4 0 018 0v3"/>'
+};
+const feats=[
+ ["line","One daily view","Sleep, recovery, training, food and body data, together in one place."],
+ ["link","Connected insights","See how what you eat and how you train show up in how you recover."],
+ ["pulse","Your device's own scores","Recovery, strain and sleep, the way your wearable measures them."],
+ ["spark","Your own AI","Ask questions about your data in the AI you already use."],
+ ["lock","Private by default","Your data stays yours. No ads, and nothing sold."]
+];
+$('#acc').innerHTML=feats.map(([i,t,d],n)=>`<details name="f"${n?'':' open'}><summary><span class="ico"><svg viewBox="0 0 24 24">${I[i]}</svg></span>${t}</summary><div class="body">${d}</div></details>`).join('');
+
+const wk=[["M",58,0],["T",71,1],["W",64,0],["T",49,0],["F",76,1],["S",82,1],["S",68,0]];
+$('#bars').innerHTML=wk.map(([d,v,h])=>`<div${h?' class="hi"':''}><span style="height:${Math.round(v*1.4)}px"></span><small>${d}</small></div>`).join('');
+
+const road=[
+ ["Now","Private testing","In daily use on real data.",1],
+ ["Winter 2026","Refining","Simpler setup and more sources."],
+ ["Spring 2027","Public release","Open source launch, and this site goes live."],
+ ["Summer 2027","iPhone app","WearONE in your pocket."],
+ ["Later","Sharing","Optional sharing with a coach, and more devices."]
+];
+$('#road').innerHTML=road.map(([w,t,d,now])=>`<div${now?' class="now"':''}><span class="w">${w}</span><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+const cmp=[
+ ["Data","Wearables, health and nutrition","WHOOP straps and Apple Health"],
+ ["Nutrition","Built in","Not listed"],
+ ["AI","Claude, ChatGPT or Gemini","Built-in assistant"],
+ ["Platforms","Desktop now, iPhone in 2027","iPhone"],
+ ["Open source","Yes, from 2027","No"],
+ ["Price","No subscription","Free, one-time upgrade"]
+];
+$('#cmp').innerHTML=cmp.map(([a,b,c])=>`<tr><td>${a}</td><td data-l="WearONE">${b}</td><td data-l="Every Band">${c}</td></tr>`).join('');
+
+const qa=[
+ ["Where does my data go?","It stays with you. WearONE isn't built around collecting your health data."],
+ ["Which devices work?","WHOOP and Apple Health first, with more on the way."],
+ ["Which AI works with it?","Claude, ChatGPT and Gemini."],
+ ["What will it cost?","No subscription. The open source version is free, and the iPhone app will be a one-time purchase."]
+];
+$('#qa').innerHTML=qa.map(([q,a],i)=>`<details${i?'':' open'}><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+const rings=[["Recovery",68,"#2fb67c"],["Sleep",86,"#6C63FF"],["Strain",59,"#e8743b"]];
+$('#rings').innerHTML=rings.map(([n,v,c])=>`<div class="ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="var(--tile)" stroke-width="3.5"/><circle cx="18" cy="18" r="15" fill="none" stroke="${c}" stroke-width="3.5" stroke-linecap="round" pathLength="100" stroke-dasharray="${v} 100" transform="rotate(-90 18 18)"/><text x="18" y="21" text-anchor="middle" font-size="9" fill="currentColor">${v}${n==="Strain"?"":"%"}</text></svg>${n}</div>`).join('');
+const facts=[["Price","No subscription"],["Platforms","Desktop now, iPhone 2027"],["Sources","Wearables, health, nutrition"],["AI","Claude, ChatGPT, Gemini"],["Ads","None"],["Data selling","Never"],["Open source","Spring 2027"],["Status","Private testing"]];
+$('#factsl').innerHTML=facts.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+const src=[["WHOOP","Recovery, sleep, strain, HRV, workouts","Live"],["Apple Health","Steps, heart rate, workouts, weight","Live"],["Nutrition apps","Calories, protein, carbs, fat","In progress"],["Oura","Readiness, sleep, activity","Planned"],["Garmin","Training, sleep, body battery","Planned"]];
+$('#srcT tbody').innerHTML=src.map(([a,b,c])=>`<tr><td>${a}</td><td data-l="Brings">${b}</td><td data-l="Status">${c}</td></tr>`).join('');
+const upd=[["Dec 2026","Name and site","WearONE gets its name, domain and first website."],["Dec 2026","Daily summary","Workouts and body measurements added to the daily view."],["Dec 2026","Dashboard","A single view of recovery, sleep and training trends."]];
+$('#updl').innerHTML=upd.map(([d,t,x])=>`<div><span>${d}</span><p><b>${t}.</b> ${x}</p></div>`).join('');
+const pages={methodology:["How the numbers work","Methodology","How WearONE brings sources together, and what each number means."],compatibility:["What works with WearONE","Compatibility","Supported devices, apps and AI assistants."],guides:["Getting the most out of it","Guides","Step-by-step help for setup and everyday use."],support:["Get help","Support","Troubleshooting, answers and a way to reach us."],changelog:["What's new","Changelog","Every release and what changed."]};
+const main=$('main'),pg=$('#pg');
+function route(){const k=location.hash.slice(1),v=pages[k];main.hidden=!!v;pg.hidden=!v;if(v){$('#pgl').textContent=v[1];$('#pgt').textContent=v[0];$('#pgd').textContent=v[2];document.title=v[1]+' · WearONE';scrollTo(0,0)}else{document.title='WearONE website';const t=k&&document.getElementById(k);if(t)t.scrollIntoView()}}
+addEventListener('hashchange',route);route();
+$('#wl').addEventListener('submit',e=>{e.preventDefault();$('#msg').textContent='Preview only. The waitlist isn’t connected yet, so nothing was sent.'});
+
+const svg=$('#wires'),band=$('.band');
+function draw(){
+  if(getComputedStyle(svg).display==='none')return;
+  const f=band.getBoundingClientRect(),h=$('#hub').getBoundingClientRect();
+  svg.setAttribute('viewBox',`0 0 ${f.width} ${f.height}`);
+  const y0=h.top-f.top+h.height/2,L=h.left-f.left,R=h.right-f.left;
+  const seg=(x1,y1,m,x2,y2)=>{const s=y2>y1?1:-1,k=Math.min(8,Math.abs(y2-y1)/2);return `M${x1} ${y1}H${m-k}Q${m} ${y1} ${m} ${y1+s*k}V${y2-s*k}Q${m} ${y2} ${m+k} ${y2}H${x2}`};
+  let d='';
+  for(const c of document.querySelectorAll('#srcs [data-w]')){const r=c.getBoundingClientRect(),x=r.right-f.left,y=r.top-f.top+r.height/2;d+=`<path${'d' in c.dataset?' class="d"':''} d="${seg(x,y,(x+L)/2,L,y0)}"/>`}
+  for(const c of document.querySelectorAll('#ais [data-w]')){const r=c.getBoundingClientRect(),x=r.left-f.left,y=r.top-f.top+r.height/2;d+=`<path${'d' in c.dataset?' class="d"':''} d="${seg(R,y0,(x+R)/2,x,y)}"/>`}
+  svg.innerHTML=d;
+}
+const ro=new ResizeObserver(draw);ro.observe(band);
+if(document.fonts)document.fonts.ready.then(draw);
+}
+</script>
+</body>
+</html>
