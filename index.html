@@ -129,7 +129,8 @@ td:nth-child(3){color:var(--mute)}
 
 form{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;max-width:520px}
 input{flex:1 1 240px;font:16px var(--sans);min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink)}
-#msg{width:100%;font-size:14px;color:var(--mute);min-height:22px}
+#wl{display:block;box-sizing:border-box;width:100%;max-width:520px;height:240px;margin-top:28px;padding:20px;border:1px solid var(--line);background:#fff;color-scheme:light}
+.wlalt{margin-top:12px;font-size:14px;color:var(--mute)}
 .preview{background:linear-gradient(160deg,var(--g1),var(--g2));padding:clamp(40px,6vw,80px) clamp(20px,4vw,40px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,5vw,64px);align-items:center}
 .preview h2{color:light-dark(#2a1309,#fff)}
 .preview .lede{color:light-dark(#6b3519,#f4c9b0)}
@@ -384,11 +385,8 @@ footer .soc:hover{color:var(--acc)}
     <div class="label">Waitlist</div>
     <h2>Get early access</h2>
     <p class="lede">Be among the first to try WearONE. Follow along at @getwearone.</p>
-    <form id="wl">
-      <input id="em" type="email" placeholder="Email address" aria-label="Email address" required>
-      <button class="btn" type="submit">Join <span>→</span></button>
-      <div id="msg" role="status"></div>
-    </form>
+    <iframe id="wl" src="https://tally.so/embed/RW4GPK?alignLeft=1&amp;hideTitle=1" title="Join the WearONE waitlist" loading="lazy"></iframe>
+    <p class="wlalt"><a href="https://tally.so/r/RW4GPK" target="_blank" rel="noopener">Open the form in a new tab</a></p>
   </section>
 </div>
 </main>
@@ -470,7 +468,6 @@ const pages={methodology:["How the numbers work","Methodology","How WearONE brin
 const main=$('main'),pg=$('#pg');
 function route(){const k=location.hash.slice(1),v=pages[k];main.hidden=!!v;pg.hidden=!v;if(v){$('#pgl').textContent=v[1];$('#pgt').textContent=v[0];$('#pgd').textContent=v[2];document.title=v[1]+' · WearONE';scrollTo(0,0)}else{document.title='WearONE website';const t=k&&document.getElementById(k);if(t)t.scrollIntoView()}}
 addEventListener('hashchange',route);route();
-$('#wl').addEventListener('submit',e=>{e.preventDefault();$('#msg').textContent='Preview only. The waitlist isn’t connected yet, so nothing was sent.'});
 
 const svg=$('#wires'),band=$('.band');
 function draw(){
